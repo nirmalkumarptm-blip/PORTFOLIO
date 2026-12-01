@@ -201,3 +201,15 @@ themeToggle.addEventListener("click", function () {
     }
 });
 
+
+/* PREMIUM LOADING SCREEN */
+
+window.addEventListener("load", function () {
+    const pageLoader = document.getElementById("page-loader");
+
+    if (pageLoader) {
+        setTimeout(function () {
+            pageLoader.classList.add("loader-hidden");
+        }, 1200);
+    }
+});
