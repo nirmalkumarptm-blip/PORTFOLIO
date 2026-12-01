@@ -1375,6 +1375,30 @@ body.dark-mode #page-loader p {
     cursor: pointer;
 }
 
+/* NIRMAL AI VOICE CONTROL */
+
+.ai-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#ai-voice-toggle {
+    background: #102b48;
+    color: #00dfff;
+    border: 1px solid #2878ff;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(0, 217, 255, 0.25);
+}
+
+#ai-voice-toggle:hover {
+    background: #174a75;
+}
+
 #ai-messages {
     flex: 1;
     padding: 15px;
