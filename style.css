@@ -1521,3 +1521,24 @@ body.dark-mode #page-loader p {
         transform: scale(1.2);
     }
 }
+
+
+/* =================================
+   NIRMAL AI - SPEAKING MOUTH
+================================= */
+
+#ai-toggle.happy .ai-mouth {
+    animation: ai-speaking 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes ai-speaking {
+    0% {
+        transform: scaleY(0.6);
+        width: 18px;
+    }
+
+    100% {
+        transform: scaleY(1.8);
+        width: 27px;
+    }
+}
