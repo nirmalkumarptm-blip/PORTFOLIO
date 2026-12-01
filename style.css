@@ -1338,7 +1338,7 @@ body.dark-mode #page-loader p {
     display: none;
     position: absolute;
     right: 0;
-    bottom: 65px;
+    bottom: 110px;
     width: 340px;
     height: 450px;
     background: #0b1220;
