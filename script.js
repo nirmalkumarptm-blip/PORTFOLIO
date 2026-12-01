@@ -249,6 +249,26 @@ window.addEventListener("load", function () {
 
     if (!aiToggle || !aiChat) return;
 
+    // =================================
+// NIRMAL AI - 5 EXPRESSIONS
+// =================================
+
+function setAIExpression(expression) {
+
+    aiToggle.classList.remove(
+        "idle",
+        "curious",
+        "thinking",
+        "happy",
+        "concerned"
+    );
+
+    aiToggle.classList.add(expression);
+}
+
+// Default expression
+setAIExpression("idle");
+
     aiToggle.addEventListener("click", function () {
         aiChat.classList.toggle("active");
     });
