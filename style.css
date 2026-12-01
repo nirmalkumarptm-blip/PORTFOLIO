@@ -1210,14 +1210,128 @@ body.dark-mode #page-loader p {
 }
 
 #ai-toggle {
-    background: #080e1a;
-    color: #ffffff;
-    border: 2px solid #2878ff;
-    padding: 15px 22px;
-    border-radius: 30px;
-    font-weight: bold;
+    width: 100px;
+    height: 100px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
     cursor: pointer;
-    box-shadow: 0 0 18px rgba(40, 120, 255, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: none;
+    animation: ai-float 3s ease-in-out infinite;
+}
+
+/* ROBOT AVATAR */
+
+.ai-avatar {
+    width: 85px;
+    height: 75px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 12px #2878ff);
+}
+
+/* METALLIC FACE */
+
+.ai-face {
+    width: 72px;
+    height: 65px;
+    border-radius: 45% 45% 42% 42%;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #b8c8df 45%,
+        #647c9f
+    );
+    border: 3px solid #2878ff;
+    box-shadow:
+        0 0 12px #2878ff,
+        inset 0 -7px 12px rgba(0,0,0,0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+/* ROBOT EYES */
+
+.ai-eyes {
+    display: flex;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.ai-eyes span {
+    width: 12px;
+    height: 17px;
+    border-radius: 50%;
+    background: #00d9ff;
+    box-shadow: 0 0 12px #00d9ff;
+    animation: ai-blink 4s infinite;
+}
+
+/* ROBOT MOUTH */
+
+.ai-mouth {
+    width: 18px;
+    height: 8px;
+    margin-top: 8px;
+    border-bottom: 3px solid #00cfff;
+    border-radius: 50%;
+    filter: drop-shadow(0 0 5px #00dfff);
+}
+
+/* SIDE MODULES */
+
+.ai-ear {
+    position: absolute;
+    width: 12px;
+    height: 28px;
+    top: 24px;
+    background: linear-gradient(#00cfff, #2878ff);
+    border: 2px solid #b8dfff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px #2878ff;
+    z-index: 1;
+}
+
+.ai-ear.left {
+    left: 0;
+}
+
+.ai-ear.right {
+    right: 0;
+}
+
+/* FLOATING ANIMATION */
+
+@keyframes ai-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+/* EYE BLINK */
+
+@keyframes ai-blink {
+    0%, 45%, 50%, 100% {
+        transform: scaleY(1);
+    }
+
+    47%, 49% {
+        transform: scaleY(0.1);
+    }
 }
 
 #ai-chat {
