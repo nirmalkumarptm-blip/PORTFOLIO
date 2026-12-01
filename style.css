@@ -1176,3 +1176,131 @@ body.dark-mode .loader-logo {
 body.dark-mode #page-loader p {
     color: #cbd5e1;
 }
+
+/* =================================
+   NIRMAL AI ASSISTANT
+================================= */
+
+#nirmal-ai {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+}
+
+#ai-toggle {
+    background: #080e1a;
+    color: #ffffff;
+    border: 2px solid #2878ff;
+    padding: 15px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 18px rgba(40, 120, 255, 0.5);
+}
+
+#ai-chat {
+    display: none;
+    position: absolute;
+    right: 0;
+    bottom: 65px;
+    width: 340px;
+    height: 450px;
+    background: #0b1220;
+    border: 1px solid #2878ff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(40, 120, 255, 0.3);
+}
+
+#ai-chat.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.ai-header {
+    background: #080e1a;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ai-header h3 {
+    margin: 0;
+    color: #55a0ff;
+}
+
+#ai-close {
+    background: none;
+    color: white;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+#ai-messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    color: white;
+}
+
+.ai-message {
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.ai-message.bot {
+    background: #172338;
+    border-left: 3px solid #2878ff;
+}
+
+.ai-message.user {
+    background: #174a91;
+    text-align: right;
+}
+
+.ai-input-area {
+    display: flex;
+    padding: 12px;
+    gap: 8px;
+    background: #080e1a;
+}
+
+#ai-user-input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #2878ff;
+    background: #172338;
+    color: white;
+    outline: none;
+}
+
+#ai-send {
+    background: #2878ff;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    #nirmal-ai {
+        right: 15px;
+        bottom: 15px;
+    }
+
+    #ai-chat {
+        width: calc(100vw - 30px);
+        height: 430px;
+    }
+}
