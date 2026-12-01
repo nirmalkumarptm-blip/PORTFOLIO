@@ -213,3 +213,104 @@ window.addEventListener("load", function () {
         }, 1200);
     }
 });
+
+/* =================================
+   NIRMAL AI - CHAT FUNCTIONALITY
+================================= */
+
+(function () {
+
+    const aiToggle = document.getElementById("ai-toggle");
+    const aiChat = document.getElementById("ai-chat");
+    const aiClose = document.getElementById("ai-close");
+    const aiSend = document.getElementById("ai-send");
+    const aiInput = document.getElementById("ai-user-input");
+    const aiMessages = document.getElementById("ai-messages");
+
+    if (!aiToggle || !aiChat) return;
+
+    aiToggle.addEventListener("click", function () {
+        aiChat.classList.toggle("active");
+    });
+
+    aiClose.addEventListener("click", function () {
+        aiChat.classList.remove("active");
+    });
+
+    function addMessage(message, sender) {
+        const div = document.createElement("div");
+        div.className = "ai-message " + sender;
+        div.textContent = message;
+        aiMessages.appendChild(div);
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function getAIResponse(question) {
+
+        const q = question.toLowerCase();
+
+        if (q.includes("name") || q.includes("who are you")) {
+            return "I'm NIRMAL AI, the personal portfolio assistant of Nirmal.";
+        }
+
+        if (q.includes("education") || q.includes("college") || q.includes("degree")) {
+            return "Nirmal completed BCA at SKSS Arts College in 2025 with 72%.";
+        }
+
+        if (q.includes("skill") || q.includes("technology")) {
+            return "Nirmal works with Java, Python, HTML, CSS, JavaScript and Web Development.";
+        }
+
+        if (q.includes("project")) {
+            return "Nirmal has three featured projects: Ancient Tamizhagam Map, JARVIS Personal Assistant and PRIYAM Recipe Website.";
+        }
+
+        if (q.includes("jarvis")) {
+            return "JARVIS is Nirmal's personal AI assistant project, designed for voice interaction and smart commands. It is in development.";
+        }
+
+        if (q.includes("priyam")) {
+            return "PRIYAM is a regional South Indian recipe website. You can visit it from the Projects section.";
+        }
+
+        if (q.includes("experience") || q.includes("job")) {
+            return "Nirmal is working as a Data Entry Operator in the manufacturing industry and is also undergoing HR Department Training.";
+        }
+
+        if (q.includes("language")) {
+            return "Nirmal knows Tamil and is learning Hindi and Kannada. English is also one of his languages.";
+        }
+
+        if (q.includes("contact") || q.includes("email")) {
+            return "You can contact Nirmal at nirmalkumarptm@gmail.com.";
+        }
+
+        return "Thanks for your question! Please explore Nirmal's portfolio sections to learn more about his education, skills and projects.";
+    }
+
+    function sendMessage() {
+
+        const question = aiInput.value.trim();
+
+        if (!question) return;
+
+        addMessage(question, "user");
+
+        aiInput.value = "";
+
+        const response = getAIResponse(question);
+
+        setTimeout(function () {
+            addMessage(response, "bot");
+        }, 400);
+    }
+
+    aiSend.addEventListener("click", sendMessage);
+
+    aiInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
+    });
+
+})();
