@@ -130,8 +130,9 @@ if (typingText) {
 }
 
 
+
 // =================================
-// SKILL PROGRESS ANIMATION
+// SKILL PROGRESS + COUNTER ANIMATION
 // =================================
 
 const skillSection = document.querySelector("#skills");
@@ -147,15 +148,36 @@ const skillObserver = new IntersectionObserver(entries => {
                 const width = bar.getAttribute("data-width");
 
                 if (width) {
+                    bar.style.setProperty("--skill-width", width);
+                    bar.classList.add("animate");
+                }
 
-                    bar.style.setProperty(
-                        "--skill-width",
-                        width
+            });
+
+            document.querySelectorAll(".skill-percent").forEach(counter => {
+
+                const target = Number(counter.dataset.percent);
+                const duration = 1500;
+                const startTime = performance.now();
+
+                function updateCounter(currentTime) {
+
+                    const progress = Math.min(
+                        (currentTime - startTime) / duration,
+                        1
                     );
 
-                    bar.classList.add("animate");
+                    const currentValue = Math.floor(target * progress);
+
+                    counter.textContent = currentValue + "%";
+
+                    if (progress < 1) {
+                        requestAnimationFrame(updateCounter);
+                    }
 
                 }
+
+                requestAnimationFrame(updateCounter);
 
             });
 
@@ -170,9 +192,7 @@ const skillObserver = new IntersectionObserver(entries => {
 });
 
 if (skillSection) {
-
     skillObserver.observe(skillSection);
-
 }
 
 
