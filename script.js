@@ -249,6 +249,65 @@ window.addEventListener("load", function () {
 
     if (!aiToggle || !aiChat) return;
 
+ // =================================
+// NIRMAL AI - MALE VOICE ENGINE
+// =================================
+
+const aiVoiceToggle = document.getElementById("ai-voice-toggle");
+
+let aiVoiceEnabled = true;
+
+function speakAI(message) {
+
+    if (!aiVoiceEnabled || !("speechSynthesis" in window)) {
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+
+    speech.lang = "en-IN";
+    speech.rate = 0.90;
+    speech.pitch = 0.75;
+    speech.volume = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const maleVoice = voices.find(voice =>
+        voice.lang.toLowerCase().includes("en-in") &&
+        /male|david|mark|ravi/i.test(voice.name)
+    );
+
+    if (maleVoice) {
+        speech.voice = maleVoice;
+    }
+
+    window.speechSynthesis.speak(speech);
+}   
+
+// =================================
+// NIRMAL AI - VOICE TOGGLE
+// =================================
+
+aiVoiceToggle.addEventListener("click", function () {
+
+    aiVoiceEnabled = !aiVoiceEnabled;
+
+    if (aiVoiceEnabled) {
+
+        aiVoiceToggle.textContent = "VOICE ON";
+
+    } else {
+
+        aiVoiceToggle.textContent = "VOICE OFF";
+
+        window.speechSynthesis.cancel();
+
+    }
+
+});    
+
     // =================================
 // NIRMAL AI - 5 EXPRESSIONS
 // =================================
@@ -400,6 +459,8 @@ aiInput.addEventListener("input", function () {
         );
 
         setAIExpression("happy");
+
+        speakAI(data.reply || "Sorry, no response received.");
 
     } catch (error) {
 
