@@ -288,22 +288,60 @@ window.addEventListener("load", function () {
         return "Thanks for your question! Please explore Nirmal's portfolio sections to learn more about his education, skills and projects.";
     }
 
-    function sendMessage() {
+    async function sendMessage() {
 
-        const question = aiInput.value.trim();
+    const question = aiInput.value.trim();
 
-        if (!question) return;
+    if (!question) return;
 
-        addMessage(question, "user");
+    addMessage(question, "user");
+    aiInput.value = "";
 
-        aiInput.value = "";
+    aiSend.disabled = true;
+    aiSend.textContent = "Wait...";
 
-        const response = getAIResponse(question);
+    try {
 
-        setTimeout(function () {
-            addMessage(response, "bot");
-        }, 400);
+        const response = await fetch(
+            "https://nirmal-portfolio-ai.nirmalkumarptm.workers.dev/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    message: question
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error("AI service error");
+        }
+
+        addMessage(
+            data.reply || "Sorry, no response received.",
+            "bot"
+        );
+
+    } catch (error) {
+
+        console.error(error);
+
+        addMessage(
+            "Sorry, NIRMAL AI is temporarily unavailable. Please try again.",
+            "bot"
+        );
+
+    } finally {
+
+        aiSend.disabled = false;
+        aiSend.textContent = "Send";
+
     }
+}
 
     aiSend.addEventListener("click", sendMessage);
 
