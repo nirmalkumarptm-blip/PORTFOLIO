@@ -318,8 +318,14 @@ window.addEventListener("load", function () {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error("AI service error");
-        }
+    console.error("NIRMAL AI Error:", data);
+
+    throw new Error(
+        data.details?.error?.message ||
+        data.error ||
+        "HTTP " + response.status
+    );
+}
 
         addMessage(
             data.reply || "Sorry, no response received.",
