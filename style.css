@@ -1438,3 +1438,86 @@ body.dark-mode #page-loader p {
         height: 430px;
     }
 }
+
+/* =================================
+   NIRMAL AI - 5 EXPRESSIONS
+================================= */
+
+/* 1. IDLE */
+#ai-toggle.idle .ai-face {
+    filter: brightness(1);
+}
+
+/* 2. CURIOUS */
+#ai-toggle.curious .ai-eyes span {
+    height: 21px;
+    width: 15px;
+    box-shadow: 0 0 18px #00dfff;
+}
+
+#ai-toggle.curious .ai-mouth {
+    width: 10px;
+    height: 10px;
+    border: 2px solid #00cfff;
+    border-radius: 50%;
+}
+
+/* 3. THINKING */
+#ai-toggle.thinking .ai-face {
+    box-shadow:
+        0 0 20px #00dfff,
+        0 0 35px #2878ff,
+        inset 0 -7px 12px rgba(0,0,0,0.3);
+    animation: ai-think 0.8s infinite alternate;
+}
+
+#ai-toggle.thinking .ai-eyes span {
+    animation: ai-thinking-eyes 0.5s infinite alternate;
+}
+
+/* 4. HAPPY */
+#ai-toggle.happy .ai-mouth {
+    width: 25px;
+    height: 12px;
+    border-bottom: 4px solid #00eaff;
+    border-radius: 50%;
+}
+
+#ai-toggle.happy .ai-eyes span {
+    box-shadow: 0 0 20px #00eaff;
+}
+
+/* 5. CONCERNED */
+#ai-toggle.concerned .ai-eyes span {
+    background: #ffb347;
+    box-shadow: 0 0 15px #ffb347;
+}
+
+#ai-toggle.concerned .ai-mouth {
+    width: 18px;
+    height: 5px;
+    border-top: 3px solid #ffb347;
+    border-bottom: none;
+}
+
+/* ANIMATIONS */
+
+@keyframes ai-think {
+    from {
+        filter: brightness(1);
+    }
+    to {
+        filter: brightness(1.6);
+    }
+}
+
+@keyframes ai-thinking-eyes {
+    from {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
