@@ -336,10 +336,10 @@ window.addEventListener("load", function () {
 
         console.error(error);
 
-        addMessage(
-            "Sorry, NIRMAL AI is temporarily unavailable. Please try again.",
-            "bot"
-        );
+       addMessage(
+    "AI Error: " + error.message,
+    "bot"
+);
 
     } finally {
 
