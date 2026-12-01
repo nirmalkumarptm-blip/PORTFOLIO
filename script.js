@@ -270,12 +270,37 @@ function setAIExpression(expression) {
 setAIExpression("idle");
 
     aiToggle.addEventListener("click", function () {
-        aiChat.classList.toggle("active");
-    });
 
-    aiClose.addEventListener("click", function () {
-        aiChat.classList.remove("active");
-    });
+    aiChat.classList.toggle("active");
+
+    if (aiChat.classList.contains("active")) {
+        setAIExpression("curious");
+    } else {
+        setAIExpression("idle");
+    }
+
+});
+
+aiClose.addEventListener("click", function () {
+
+    aiChat.classList.remove("active");
+    setAIExpression("idle");
+
+});
+
+    // =================================
+// AI TYPING EXPRESSION
+// =================================
+
+aiInput.addEventListener("input", function () {
+
+    if (aiInput.value.trim() !== "") {
+        setAIExpression("curious");
+    } else if (!aiChat.classList.contains("active")) {
+        setAIExpression("idle");
+    }
+
+});
 
     function addMessage(message, sender) {
         const div = document.createElement("div");
@@ -337,6 +362,8 @@ setAIExpression("idle");
     addMessage(question, "user");
     aiInput.value = "";
 
+    setAIExpression("thinking");    
+
     aiSend.disabled = true;
     aiSend.textContent = "Wait...";
 
@@ -372,6 +399,8 @@ setAIExpression("idle");
             "bot"
         );
 
+        setAIExpression("happy");
+
     } catch (error) {
 
         console.error(error);
@@ -380,6 +409,8 @@ setAIExpression("idle");
     "AI Error: " + error.message,
     "bot"
 );
+
+     setAIExpression("concerned");   
 
     } finally {
 
