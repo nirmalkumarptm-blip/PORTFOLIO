@@ -1566,3 +1566,54 @@ body.dark-mode #page-loader p {
         width: 27px;
     }
 }
+
+/* =================================
+   PROJECT ACTION BUTTONS
+================================= */
+
+.project-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.project-details-btn,
+.project-live-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.project-details-btn {
+    background: transparent;
+    color: #00aaff;
+    border: 1px solid #00aaff;
+}
+
+.project-details-btn:hover {
+    background: #00aaff;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(0, 170, 255, 0.4);
+    transform: translateY(-3px);
+}
+
+.project-live-btn {
+    background: #00aaff;
+    color: #ffffff;
+    border: 1px solid #00aaff;
+}
+
+.project-live-btn:hover {
+    background: #0088cc;
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(0, 170, 255, 0.4);
+}
