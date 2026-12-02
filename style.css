@@ -84,10 +84,7 @@ body {
     align-items: center;
     justify-content: space-between;
     gap: 50px;
-    background:
-        radial-gradient(circle at 85% 45%,
-        #eaf2ff 0%, transparent 35%),
-        #ffffff;
+    background: #0b1220;
 }
 
 .hero-content {
