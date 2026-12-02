@@ -490,3 +490,104 @@ aiInput.addEventListener("input", function () {
     });
 
 })();
+
+// =================================
+// PROJECT DETAILS POPUP
+// =================================
+
+const projectData = {
+
+    tamizhagam: {
+        category: "WEB DEVELOPMENT",
+        title: "Ancient Tamizhagam Map",
+        description: "An interactive historical map project exploring the ancient geography, kingdoms, rivers, important places and cultural heritage of ancient Tamizhagam.",
+        tech: ["HTML", "CSS", "JavaScript"],
+        status: "In Development"
+    },
+
+    jarvis: {
+        category: "AI DEVELOPMENT",
+        title: "JARVIS Personal Assistant",
+        description: "A personal AI assistant designed for voice interaction, multilingual communication, online and offline commands, and smart assistant features.",
+        tech: ["JavaScript", "Python", "Android"],
+        status: "In Development"
+    },
+
+    priyam: {
+        category: "WEBSITE DEVELOPMENT",
+        title: "PRIYAM Recipe Website",
+        description: "A regional recipe platform celebrating South Indian food, traditional recipes, cooking culture and the heritage of Tamil cuisine.",
+        tech: ["HTML", "CSS", "JavaScript"],
+        status: "Live Website"
+    }
+
+};
+
+const projectModal = document.getElementById("project-modal");
+const modalClose = document.getElementById("project-modal-close");
+
+document.querySelectorAll(".project-details-btn").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const project = projectData[button.dataset.project];
+
+        if (!project || !projectModal) return;
+
+        document.getElementById("modal-category").textContent = project.category;
+
+        document.getElementById("modal-title").textContent = project.title;
+
+        document.getElementById("modal-description").textContent = project.description;
+
+        document.getElementById("modal-status").textContent = project.status;
+
+        const techContainer = document.getElementById("modal-tech");
+
+        techContainer.innerHTML = "";
+
+        project.tech.forEach(technology => {
+
+            const tag = document.createElement("span");
+
+            tag.textContent = technology;
+
+            techContainer.appendChild(tag);
+
+        });
+
+        projectModal.classList.add("active");
+
+    });
+
+});
+
+function closeProjectModal() {
+
+    projectModal.classList.remove("active");
+
+}
+
+if (modalClose) {
+    modalClose.addEventListener("click", closeProjectModal);
+}
+
+if (projectModal) {
+
+    projectModal.addEventListener("click", event => {
+
+        if (event.target === projectModal) {
+            closeProjectModal();
+        }
+
+    });
+
+}
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        closeProjectModal();
+    }
+
+});
