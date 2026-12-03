@@ -223,7 +223,7 @@ themeToggle.addEventListener("click", function () {
 
 
 
-/* NIRMAL WATCH INTRO */
+/* NIRMAL CINEMATIC INTRO */
 
 window.addEventListener("load", function () {
 
