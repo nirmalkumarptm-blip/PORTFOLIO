@@ -655,3 +655,35 @@ if (musicViewBtn && musicModal && musicCloseBtn) {
     });
 
 }
+
+// ===============================
+// MOVIES MODAL FUNCTION
+// ===============================
+
+const moviesViewBtn = document.getElementById("movies-view-btn");
+const moviesModal = document.getElementById("movies-modal");
+const moviesCloseBtn = document.getElementById("movies-close");
+
+if (moviesViewBtn && moviesModal && moviesCloseBtn) {
+
+    moviesViewBtn.addEventListener("click", function () {
+        moviesModal.classList.add("active");
+    });
+
+    moviesCloseBtn.addEventListener("click", function () {
+        moviesModal.classList.remove("active");
+    });
+
+    moviesModal.addEventListener("click", function (event) {
+        if (event.target === moviesModal) {
+            moviesModal.classList.remove("active");
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            moviesModal.classList.remove("active");
+        }
+    });
+
+}
