@@ -361,13 +361,123 @@ aiInput.addEventListener("input", function () {
 
 });
 
-    function addMessage(message, sender) {
-        const div = document.createElement("div");
-        div.className = "ai-message " + sender;
-        div.textContent = message;
-        aiMessages.appendChild(div);
-        aiMessages.scrollTop = aiMessages.scrollHeight;
+    // ===============================
+// AI MARKDOWN MESSAGE FORMATTER
+// ===============================
+
+function formatAIMessage(parent, message) {
+
+    const lines = message.split("\n");
+
+    function addInlineText(element, text) {
+
+        const parts = text.split(/(\*\*.*?\*\*|`.*?`)/g);
+
+        parts.forEach(part => {
+
+            if (part.startsWith("**") && part.endsWith("**")) {
+
+                const strong = document.createElement("strong");
+                strong.textContent = part.slice(2, -2);
+                element.appendChild(strong);
+
+            } else if (part.startsWith("`") && part.endsWith("`")) {
+
+                const code = document.createElement("code");
+                code.textContent = part.slice(1, -1);
+                element.appendChild(code);
+
+            } else {
+
+                element.appendChild(document.createTextNode(part));
+
+            }
+
+        });
     }
+
+    let currentList = null;
+
+    lines.forEach(line => {
+
+        const trimmed = line.trim();
+
+        if (!trimmed) {
+            currentList = null;
+            return;
+        }
+
+        let element;
+
+        // HEADINGS
+        if (/^#{1,3}\s/.test(trimmed)) {
+
+            currentList = null;
+
+            const level = Math.min(trimmed.match(/^#+/)[0].length + 2, 6);
+            element = document.createElement("h" + level);
+
+            addInlineText(element, trimmed.replace(/^#{1,3}\s/, ""));
+
+            parent.appendChild(element);
+            return;
+        }
+
+        // BULLET POINTS
+        if (/^[-*]\s/.test(trimmed)) {
+
+            if (!currentList || currentList.tagName !== "UL") {
+                currentList = document.createElement("ul");
+                parent.appendChild(currentList);
+            }
+
+            element = document.createElement("li");
+            addInlineText(element, trimmed.replace(/^[-*]\s/, ""));
+            currentList.appendChild(element);
+            return;
+        }
+
+        // NUMBERED LIST
+        if (/^\d+[\.)]\s/.test(trimmed)) {
+
+            if (!currentList || currentList.tagName !== "OL") {
+                currentList = document.createElement("ol");
+                parent.appendChild(currentList);
+            }
+
+            element = document.createElement("li");
+            addInlineText(element, trimmed.replace(/^\d+[\.)]\s/, ""));
+            currentList.appendChild(element);
+            return;
+        }
+
+        // NORMAL PARAGRAPH
+        currentList = null;
+
+        element = document.createElement("p");
+        addInlineText(element, trimmed);
+        parent.appendChild(element);
+
+    });
+}
+
+
+// ===============================
+// ADD AI MESSAGE
+// ===============================
+
+function addMessage(message, sender) {
+
+    const div = document.createElement("div");
+
+    div.className = "ai-message " + sender;
+
+    formatAIMessage(div, message);
+
+    aiMessages.appendChild(div);
+
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+}
 
     function getAIResponse(question) {
 
