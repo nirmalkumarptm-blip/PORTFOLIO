@@ -367,7 +367,12 @@ aiInput.addEventListener("input", function () {
 
 function formatAIMessage(parent, message) {
 
-    const lines = message.split("\n");
+    const formattedMessage = message
+    .replace(/\s+(?=#{1,3}\s)/g, "\n")
+    .replace(/\s+(?=\d+[\.)]\s)/g, "\n")
+    .replace(/\s+(?=\*\*Step\s+\d+[:.)]?\*\*)/gi, "\n");
+
+const lines = formattedMessage.split("\n");
 
     function addInlineText(element, text) {
 
