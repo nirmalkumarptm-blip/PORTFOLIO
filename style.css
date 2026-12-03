@@ -2129,3 +2129,61 @@ body.dark-mode .movies-list div {
         opacity: 1;
     }
 }
+
+/* ===============================
+   NIRMAL AI MESSAGE FORMATTING
+================================ */
+
+.ai-message p {
+    margin: 0 0 14px;
+    line-height: 1.7;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.ai-message p:last-child {
+    margin-bottom: 0;
+}
+
+.ai-message h3,
+.ai-message h4,
+.ai-message h5 {
+    color: #4b9aff;
+    margin: 18px 0 10px;
+    line-height: 1.4;
+    font-weight: 700;
+}
+
+.ai-message ul,
+.ai-message ol {
+    padding-left: 25px;
+    margin: 10px 0 16px;
+}
+
+.ai-message li {
+    margin-bottom: 9px;
+    line-height: 1.6;
+    padding-left: 4px;
+}
+
+.ai-message strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.ai-message code {
+    background: rgba(40, 120, 255, 0.15);
+    color: #55a5ff;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
+}
+
+.ai-message {
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+body:not(.dark-mode) .ai-message strong {
+    color: #172033;
+}
