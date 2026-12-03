@@ -1824,3 +1824,90 @@ body.dark-mode .hobby-card p {
         height: 200px;
     }
 }
+
+/* GAMING GAMES MODAL */
+
+.gaming-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.gaming-modal.active {
+    display: flex;
+}
+
+.gaming-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 35px;
+    border-radius: 18px;
+    background: #111c2e;
+    border: 1px solid #2878ff;
+    color: white;
+    animation: gamingPopup 0.35s ease;
+}
+
+.gaming-modal-content > p {
+    color: #2878ff;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.gaming-modal-content h2 {
+    margin: 12px 0 25px;
+}
+
+.gaming-modal-content h2 span {
+    color: #2878ff;
+}
+
+.gaming-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.gaming-list {
+    display: grid;
+    gap: 12px;
+}
+
+.gaming-list div {
+    padding: 14px 16px;
+    border-radius: 9px;
+    background: #1b2a40;
+    border-left: 3px solid #2878ff;
+    color: #e5e7eb;
+    transition: 0.3s;
+}
+
+.gaming-list div:hover {
+    transform: translateX(6px);
+    background: #243957;
+}
+
+@keyframes gamingPopup {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
