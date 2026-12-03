@@ -1124,49 +1124,150 @@ body.dark-mode .navbar a {
 }
 
 
-/* PREMIUM PAGE LOADER */
+
+/* NIRMAL DIGITAL TECH INTRO */
 
 #page-loader {
     position: fixed;
     inset: 0;
     width: 100%;
     height: 100%;
-    background: #ffffff;
+    background: #050b16;
     display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
     z-index: 99999;
+    opacity: 1;
+    visibility: visible;
     transition: opacity 0.6s ease, visibility 0.6s ease;
 }
 
-.loader-logo {
-    font-size: 42px;
+.circuit-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.circuit {
+    position: absolute;
+    width: 45%;
+    height: 45%;
+    opacity: 0;
+    background:
+        linear-gradient(90deg, transparent 49%, #168bff 50%, transparent 51%),
+        linear-gradient(0deg, transparent 49%, #168bff 50%, transparent 51%);
+    background-size: 55px 55px;
+    filter: drop-shadow(0 0 5px #168bff);
+}
+
+.circuit::before,
+.circuit::after {
+    content: "";
+    position: absolute;
+    background: #168bff;
+    box-shadow: 0 0 8px #168bff, 0 0 18px #168bff;
+}
+
+.circuit::before {
+    width: 100%;
+    height: 2px;
+    top: 50%;
+}
+
+.circuit::after {
+    width: 2px;
+    height: 100%;
+    left: 50%;
+}
+
+.circuit-top-left {
+    top: 0;
+    left: 0;
+    animation: circuitReveal 1.2s ease forwards;
+}
+
+.circuit-top-right {
+    top: 0;
+    right: 0;
+    animation: circuitReveal 1.2s ease 0.2s forwards;
+}
+
+.circuit-bottom-left {
+    bottom: 0;
+    left: 0;
+    animation: circuitReveal 1.2s ease 0.4s forwards;
+}
+
+.circuit-bottom-right {
+    bottom: 0;
+    right: 0;
+    animation: circuitReveal 1.2s ease 0.6s forwards;
+}
+
+/* TITLE */
+
+.loader-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 20px;
+}
+
+.loader-title {
+    color: #ffffff;
+    font-size: clamp(25px, 5vw, 48px);
     font-weight: 800;
-    letter-spacing: 4px;
-    color: #172b4d;
-    margin-bottom: 25px;
+    letter-spacing: 5px;
+    opacity: 0;
+    text-shadow: 0 0 15px #168bff;
+    animation: titleReveal 1s ease 1.3s forwards;
 }
 
-.loader-logo span {
-    color: #2878ff;
+.loader-line {
+    width: 0;
+    height: 3px;
+    margin: 18px auto 0;
+    background: #168bff;
+    box-shadow: 0 0 12px #168bff;
+    animation: lineReveal 0.8s ease 1.8s forwards;
 }
 
-.loader-circle {
-    width: 45px;
-    height: 45px;
-    border: 4px solid #dce8ff;
-    border-top: 4px solid #2878ff;
-    border-radius: 50%;
-    animation: loaderSpin 1s linear infinite;
+/* ANIMATIONS */
+
+@keyframes circuitReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.2);
+    }
+
+    100% {
+        opacity: 0.8;
+        transform: scale(1);
+    }
 }
 
-#page-loader p {
-    margin-top: 18px;
-    font-size: 14px;
-    color: #64748b;
-    letter-spacing: 1px;
+@keyframes titleReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(15px);
+        letter-spacing: 12px;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: 5px;
+    }
 }
+
+@keyframes lineReveal {
+    to {
+        width: 75%;
+    }
+}
+
+/* HIDE LOADER */
 
 #page-loader.loader-hidden {
     opacity: 0;
@@ -1174,11 +1275,20 @@ body.dark-mode .navbar a {
     pointer-events: none;
 }
 
-@keyframes loaderSpin {
-    to {
-        transform: rotate(360deg);
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .loader-title {
+        letter-spacing: 3px;
+    }
+
+    .circuit {
+        width: 55%;
+        height: 40%;
+        background-size: 35px 35px;
     }
 }
+
 
 /* DARK MODE LOADER */
 
