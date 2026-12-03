@@ -623,3 +623,35 @@ if (gamingViewBtn && gamingModal && gamingCloseBtn) {
     });
 
 }
+
+// ===============================
+// MUSIC MODAL FUNCTION
+// ===============================
+
+const musicViewBtn = document.getElementById("music-view-btn");
+const musicModal = document.getElementById("music-modal");
+const musicCloseBtn = document.getElementById("music-close");
+
+if (musicViewBtn && musicModal && musicCloseBtn) {
+
+    musicViewBtn.addEventListener("click", function () {
+        musicModal.classList.add("active");
+    });
+
+    musicCloseBtn.addEventListener("click", function () {
+        musicModal.classList.remove("active");
+    });
+
+    musicModal.addEventListener("click", function (event) {
+        if (event.target === musicModal) {
+            musicModal.classList.remove("active");
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            musicModal.classList.remove("active");
+        }
+    });
+
+}
