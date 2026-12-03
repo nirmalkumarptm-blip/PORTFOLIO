@@ -233,7 +233,7 @@ window.addEventListener("load", function () {
 
         setTimeout(function () {
             pageLoader.classList.add("loader-hidden");
-        }, 5200);
+        }, 3200);
 
     }
 
