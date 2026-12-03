@@ -223,7 +223,7 @@ themeToggle.addEventListener("click", function () {
 
 
 
-/* NIRMAL DIGITAL TECH INTRO */
+/* NIRMAL WATCH INTRO */
 
 window.addEventListener("load", function () {
 
@@ -233,12 +233,11 @@ window.addEventListener("load", function () {
 
         setTimeout(function () {
             pageLoader.classList.add("loader-hidden");
-        }, 3200);
+        }, 5200);
 
     }
 
 });
-
 
 /* =================================
    NIRMAL AI - CHAT FUNCTIONALITY
