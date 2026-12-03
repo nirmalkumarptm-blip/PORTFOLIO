@@ -222,17 +222,23 @@ themeToggle.addEventListener("click", function () {
 });
 
 
-/* PREMIUM LOADING SCREEN */
+
+/* NIRMAL DIGITAL TECH INTRO */
 
 window.addEventListener("load", function () {
+
     const pageLoader = document.getElementById("page-loader");
 
     if (pageLoader) {
+
         setTimeout(function () {
             pageLoader.classList.add("loader-hidden");
-        }, 1200);
+        }, 3200);
+
     }
+
 });
+
 
 /* =================================
    NIRMAL AI - CHAT FUNCTIONALITY
