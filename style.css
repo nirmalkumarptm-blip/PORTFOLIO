@@ -1911,3 +1911,112 @@ body.dark-mode .hobby-card p {
         transform: scale(1);
     }
 }
+
+/* ===============================
+   MUSIC MODAL
+================================ */
+
+.music-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+}
+
+.music-modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.music-modal-content {
+    width: 100%;
+    max-width: 550px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 18px;
+    position: relative;
+    text-align: center;
+    animation: musicPopup 0.4s ease;
+}
+
+.music-modal-content > p {
+    color: #2878ff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.music-modal-content h2 {
+    color: #172033;
+    margin: 12px 0 25px;
+}
+
+.music-modal-content h2 span {
+    color: #2878ff;
+}
+
+.music-close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: #172033;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.music-list {
+    display: grid;
+    gap: 12px;
+}
+
+.music-list div {
+    background: #f1f5ff;
+    color: #172033;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.music-list div:hover {
+    background: #2878ff;
+    color: #ffffff;
+    transform: translateX(5px);
+}
+
+body.dark-mode .music-modal-content {
+    background: #111c2e;
+}
+
+body.dark-mode .music-modal-content h2,
+body.dark-mode .music-close {
+    color: #ffffff;
+}
+
+body.dark-mode .music-list div {
+    background: #1e2b42;
+    color: #ffffff;
+}
+
+@keyframes musicPopup {
+    from {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
