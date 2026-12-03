@@ -591,3 +591,35 @@ document.addEventListener("keydown", event => {
     }
 
 });
+
+// ===============================
+// GAMING MODAL FUNCTION
+// ===============================
+
+const gamingViewBtn = document.getElementById("gaming-view-btn");
+const gamingModal = document.getElementById("gaming-modal");
+const gamingCloseBtn = document.getElementById("gaming-close");
+
+if (gamingViewBtn && gamingModal && gamingCloseBtn) {
+
+    gamingViewBtn.addEventListener("click", function () {
+        gamingModal.classList.add("active");
+    });
+
+    gamingCloseBtn.addEventListener("click", function () {
+        gamingModal.classList.remove("active");
+    });
+
+    gamingModal.addEventListener("click", function (event) {
+        if (event.target === gamingModal) {
+            gamingModal.classList.remove("active");
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            gamingModal.classList.remove("active");
+        }
+    });
+
+}
