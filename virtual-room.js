@@ -1,0 +1,462 @@
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+/* =================================
+   NIRMAL FUTURISTIC 3D ROOM
+================================= */
+
+const container = document.getElementById("nirmal-3d-room");
+const loading = document.getElementById("room-loading");
+
+if (container) {
+
+    // SCENE
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x020711);
+    scene.fog = new THREE.Fog(0x020711, 18, 38);
+
+    // CAMERA
+    const camera = new THREE.PerspectiveCamera(
+        48,
+        container.clientWidth / container.clientHeight,
+        0.1,
+        100
+    );
+
+    camera.position.set(10, 7, 13);
+
+    // RENDERER
+    const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        powerPreference: "high-performance"
+    });
+
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    container.appendChild(renderer.domElement);
+
+    // CAMERA CONTROLS
+    const controls = new OrbitControls(camera, renderer.domElement);
+
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.enablePan = true;
+    controls.minDistance = 8;
+    controls.maxDistance = 23;
+    controls.maxPolarAngle = Math.PI / 2.05;
+    controls.target.set(0, 2.2, 0);
+
+    // MATERIALS
+    const wallMat = new THREE.MeshStandardMaterial({
+        color: 0x101e35,
+        roughness: 0.8
+    });
+
+    const floorMat = new THREE.MeshStandardMaterial({
+        color: 0x07101d,
+        roughness: 0.35,
+        metalness: 0.55
+    });
+
+    const darkMetal = new THREE.MeshStandardMaterial({
+        color: 0x101722,
+        metalness: 0.8,
+        roughness: 0.3
+    });
+
+    const blueMetal = new THREE.MeshStandardMaterial({
+        color: 0x123c68,
+        metalness: 0.7,
+        roughness: 0.25
+    });
+
+    const neonMat = new THREE.MeshBasicMaterial({
+        color: 0x168bff
+    });
+
+    const whiteMat = new THREE.MeshStandardMaterial({
+        color: 0xdceeff,
+        metalness: 0.3,
+        roughness: 0.35
+    });
+
+    // HELPER: BOX
+    function createBox(name, x, y, z, w, h, d, material) {
+
+        const geometry = new THREE.BoxGeometry(w, h, d);
+        const mesh = new THREE.Mesh(geometry, material);
+
+        mesh.name = name;
+        mesh.position.set(x, y, z);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+
+        scene.add(mesh);
+
+        return mesh;
+    }
+
+    // HELPER: NEON LINE
+    function createNeon(x, y, z, w, h, d) {
+
+        return createBox(
+            "Neon Light",
+            x, y, z,
+            w, h, d,
+            neonMat
+        );
+    }
+
+    // LIGHTING
+    scene.add(new THREE.AmbientLight(0x7daeff, 0.8));
+
+    const mainLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    mainLight.position.set(5, 10, 7);
+    mainLight.castShadow = true;
+    scene.add(mainLight);
+
+    const blueLight = new THREE.PointLight(0x087cff, 90, 20);
+    blueLight.position.set(0, 5, -3);
+    scene.add(blueLight);
+
+    const sideLight = new THREE.PointLight(0x168bff, 65, 15);
+    sideLight.position.set(-5, 3, 2);
+    scene.add(sideLight);
+
+    // FLOOR
+    createBox(
+        "Room Floor",
+        0, -0.2, 0,
+        14, 0.4, 12,
+        floorMat
+    );
+
+    // BACK WALL
+    createBox(
+        "Back Wall",
+        0, 3.5, -6,
+        14, 7, 0.3,
+        wallMat
+    );
+
+    // LEFT WALL
+    createBox(
+        "Left Wall",
+        -7, 3.5, 0,
+        0.3, 7, 12,
+        wallMat
+    );
+
+    // RIGHT WALL
+    createBox(
+        "Right Wall",
+        7, 3.5, 0,
+        0.3, 7, 12,
+        wallMat
+    );
+
+    // CEILING NEON
+    createNeon(0, 6.85, -5.7, 10, 0.045, 0.04);
+    createNeon(-6.7, 6.85, 0, 0.04, 0.045, 10);
+    createNeon(6.7, 6.85, 0, 0.04, 0.045, 10);
+
+    // FLOOR GRID
+    const grid = new THREE.GridHelper(
+        14,
+        28,
+        0x1266ad,
+        0x17304c
+    );
+
+    grid.position.y = 0.015;
+    scene.add(grid);
+
+    // WALL BRAND
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 256;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.fillStyle = "#071629";
+    ctx.fillRect(0, 0, 1024, 256);
+
+    ctx.textAlign = "center";
+    ctx.font = "bold 115px Arial";
+    ctx.fillStyle = "#ffffff";
+    ctx.shadowColor = "#168bff";
+    ctx.shadowBlur = 25;
+    ctx.fillText("NIRMAL", 512, 145);
+
+    ctx.shadowBlur = 0;
+    ctx.font = "28px Arial";
+    ctx.fillStyle = "#70baff";
+    ctx.fillText("PERSONAL DIGITAL SPACE", 512, 205);
+
+    const brandTexture = new THREE.CanvasTexture(canvas);
+
+    const brand = new THREE.Mesh(
+        new THREE.PlaneGeometry(5, 1.25),
+        new THREE.MeshBasicMaterial({
+            map: brandTexture,
+            transparent: true
+        })
+    );
+
+    brand.position.set(0, 5.4, -5.78);
+    scene.add(brand);
+
+    // DESK
+    createBox(
+        "Desk Top",
+        0, 1.65, -2.2,
+        5.2, 0.18, 1.8,
+        darkMetal
+    );
+
+    // DESK LEGS
+    [-2.3, 2.3].forEach(x => {
+        createBox("Desk Leg", x, 0.8, -2.2, 0.16, 1.6, 1.3, blueMetal);
+    });
+
+    // MONITOR
+    createBox(
+        "Monitor Frame",
+        0, 3.05, -2.8,
+        2.7, 1.65, 0.15,
+        darkMetal
+    );
+
+    const screenMaterial = new THREE.MeshBasicMaterial({
+        color: 0x06234a
+    });
+
+    createBox(
+        "Monitor Screen",
+        0, 3.05, -2.70,
+        2.48, 1.43, 0.025,
+        screenMaterial
+    );
+
+    createNeon(0, 3.78, -2.67, 2.3, 0.025, 0.02);
+
+    // MONITOR STAND
+    createBox(
+        "Monitor Stand",
+        0, 2.15, -2.8,
+        0.22, 0.5, 0.2,
+        blueMetal
+    );
+
+    createBox(
+        "Monitor Base",
+        0, 1.9, -2.8,
+        0.9, 0.08, 0.5,
+        darkMetal
+    );
+
+    // KEYBOARD
+    createBox(
+        "Keyboard",
+        0, 1.79, -1.65,
+        1.5, 0.07, 0.45,
+        blueMetal
+    );
+
+    // GAMING PC TOWER
+    createBox(
+        "Gaming PC",
+        3.4, 1.5, -2.4,
+        0.9, 2.7, 1.2,
+        darkMetal
+    );
+
+    createBox(
+        "PC Glass Panel",
+        3.4, 1.5, -1.78,
+        0.65, 2.4, 0.025,
+        blueMetal
+    );
+
+    // RGB FANS
+    [0.8, 1.5, 2.2].forEach(y => {
+
+        const fan = new THREE.Mesh(
+            new THREE.TorusGeometry(0.22, 0.035, 8, 32),
+            neonMat
+        );
+
+        fan.position.set(3.4, y, -1.73);
+        scene.add(fan);
+
+    });
+
+    // LEFT PROJECT DISPLAY
+    const project = createBox(
+        "Projects Display",
+        -4.2, 3.4, -5.72,
+        3.1, 1.8, 0.15,
+        blueMetal
+    );
+
+    // RIGHT CERTIFICATE DISPLAY
+    createBox(
+        "Certificate Display",
+        4.2, 3.4, -5.72,
+        3.1, 1.8, 0.15,
+        blueMetal
+    );
+
+    // FLOATING DISPLAY TEXT
+    function createTextPanel(title, x, y, z) {
+
+        const c = document.createElement("canvas");
+        c.width = 512;
+        c.height = 256;
+
+        const g = c.getContext("2d");
+
+        g.fillStyle = "#06172c";
+        g.fillRect(0, 0, 512, 256);
+
+        g.textAlign = "center";
+        g.font = "bold 48px Arial";
+        g.fillStyle = "#ffffff";
+        g.fillText(title, 256, 110);
+
+        g.font = "25px Arial";
+        g.fillStyle = "#55b5ff";
+        g.fillText("EXPLORE NIRMAL'S WORLD", 256, 170);
+
+        const texture = new THREE.CanvasTexture(c);
+
+        const panel = new THREE.Mesh(
+            new THREE.PlaneGeometry(2.85, 1.4),
+            new THREE.MeshBasicMaterial({
+                map: texture
+            })
+        );
+
+        panel.position.set(x, y, z);
+        scene.add(panel);
+
+        return panel;
+    }
+
+    createTextPanel("MY PROJECTS", -4.2, 3.4, -5.62);
+    createTextPanel("MY JOURNEY", 4.2, 3.4, -5.62);
+
+    // CLICKABLE OBJECTS
+    const clickableObjects = [];
+
+    function createInteractiveObject(name, x, y, z, target) {
+
+        const object = new THREE.Mesh(
+            new THREE.BoxGeometry(1.2, 0.35, 0.2),
+            new THREE.MeshStandardMaterial({
+                color: 0x087cff,
+                emissive: 0x064080,
+                metalness: 0.5
+            })
+        );
+
+        object.name = name;
+        object.position.set(x, y, z);
+        object.userData.target = target;
+
+        scene.add(object);
+        clickableObjects.push(object);
+
+    }
+
+    createInteractiveObject("Projects", -4.2, 2.2, -5.5, "#projects");
+    createInteractiveObject("Skills", 0, 2.2, -2.5, "#skills");
+    createInteractiveObject("Journey", 4.2, 2.2, -5.5, "#education");
+
+    // RAYCASTER
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+
+    renderer.domElement.addEventListener("click", event => {
+
+        const rect = renderer.domElement.getBoundingClientRect();
+
+        pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+        pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+        raycaster.setFromCamera(pointer, camera);
+
+        const hits = raycaster.intersectObjects(clickableObjects);
+
+        if (hits.length > 0) {
+
+            const target = hits[0].object.userData.target;
+            const section = document.querySelector(target);
+
+            if (section) {
+                section.scrollIntoView({
+                    behavior: "smooth"
+                });
+            }
+
+        }
+
+    });
+
+    // RESET CAMERA
+    const resetButton = document.getElementById("room-reset");
+
+    if (resetButton) {
+
+        resetButton.addEventListener("click", () => {
+
+            camera.position.set(10, 7, 13);
+            controls.target.set(0, 2.2, 0);
+            controls.update();
+
+        });
+
+    }
+
+    // RESIZE
+    window.addEventListener("resize", () => {
+
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    });
+
+    // ANIMATION
+    function animate() {
+
+        requestAnimationFrame(animate);
+
+        controls.update();
+        renderer.render(scene, camera);
+
+    }
+
+    animate();
+
+    // REMOVE LOADING SCREEN
+    if (loading) {
+        loading.classList.add("hidden");
+
+        setTimeout(() => {
+            loading.style.display = "none";
+        }, 600);
+    }
+
+}
