@@ -547,7 +547,7 @@ createHologramCard(
 createHologramCard(
     "MY SKILLS",
     "TECHNICAL EXPERTISE",
-    0, 2.2, -2.48,
+    0, 4.3, -5.48,
     "#skills"
 );
 
