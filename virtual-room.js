@@ -557,6 +557,86 @@ createHologramCard(
     4.2, 2.2, -5.48,
     "#education"
 );
+
+   // NIRMAL AI HOLOGRAM
+
+const aiHologram = new THREE.Group();
+
+// Main AI Orb
+const aiOrb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.48, 32, 32),
+    new THREE.MeshStandardMaterial({
+        color: 0x168bff,
+        emissive: 0x087cff,
+        emissiveIntensity: 2.5,
+        metalness: 0.8,
+        roughness: 0.15
+    })
+);
+
+aiHologram.add(aiOrb);
+
+// Outer Ring
+const aiRing1 = new THREE.Mesh(
+    new THREE.TorusGeometry(0.75, 0.025, 12, 80),
+    new THREE.MeshBasicMaterial({ color: 0x168bff })
+);
+
+aiRing1.rotation.x = Math.PI / 2.5;
+aiHologram.add(aiRing1);
+
+// Second Ring
+const aiRing2 = new THREE.Mesh(
+    new THREE.TorusGeometry(0.9, 0.018, 12, 80),
+    new THREE.MeshBasicMaterial({ color: 0x70baff })
+);
+
+aiRing2.rotation.y = Math.PI / 2;
+aiHologram.add(aiRing2);
+
+   // AI HOLOGRAM NAME DISPLAY
+
+const aiTextCanvas = document.createElement("canvas");
+aiTextCanvas.width = 512;
+aiTextCanvas.height = 160;
+
+const aiTextCtx = aiTextCanvas.getContext("2d");
+
+aiTextCtx.textAlign = "center";
+aiTextCtx.shadowColor = "#168bff";
+aiTextCtx.shadowBlur = 25;
+
+aiTextCtx.font = "bold 65px Arial";
+aiTextCtx.fillStyle = "#ffffff";
+aiTextCtx.fillText("NIRMAL AI", 256, 75);
+
+aiTextCtx.shadowBlur = 0;
+aiTextCtx.font = "25px Arial";
+aiTextCtx.fillStyle = "#70baff";
+aiTextCtx.fillText("YOUR DIGITAL ASSISTANT", 256, 125);
+
+const aiTextTexture = new THREE.CanvasTexture(aiTextCanvas);
+
+const aiText = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.8, 0.88),
+    new THREE.MeshBasicMaterial({
+        map: aiTextTexture,
+        transparent: true,
+        side: THREE.DoubleSide
+    })
+);
+
+aiText.position.set(0, -1.1, 0);
+aiHologram.add(aiText);
+
+// AI Glow Light
+const aiLight = new THREE.PointLight(0x168bff, 30, 5);
+aiHologram.add(aiLight);
+
+// Position
+aiHologram.position.set(5.2, 2.8, -2.8);
+
+scene.add(aiHologram);
     
     // RAYCASTER - HOLOGRAM CARD CLICK
 
@@ -672,6 +752,21 @@ clickableObjects.forEach(card => {
 
 });
     });
+
+   // NIRMAL AI HOLOGRAM ANIMATION
+
+aiOrb.rotation.y += 0.015;
+   
+   // AI ORB GLOW PULSE
+
+aiOrb.material.emissiveIntensity =
+    2 + Math.sin(Date.now() * 0.003) * 1;
+
+aiRing1.rotation.z += 0.012;
+aiRing2.rotation.x += 0.008;
+
+aiHologram.position.y =
+    2.8 + Math.sin(Date.now() * 0.0015) * 0.12;
 
     controls.update();
     particleField.rotation.y += 0.0008;
