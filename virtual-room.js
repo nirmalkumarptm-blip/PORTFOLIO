@@ -526,63 +526,120 @@ scene.add(headphoneArc);
 // DESK LED STRIP
 createNeon(0, 1.52, -1.28, 5, 0.035, 0.025);
 
+    // HOLOGRAPHIC PROJECT CARDS
 
-    // CLICKABLE OBJECTS
-    const clickableObjects = [];
+const clickableObjects = [];
 
-    function createInteractiveObject(name, x, y, z, target) {
+function createHologramCard(title, subtitle, x, y, z, target) {
 
-        const object = new THREE.Mesh(
-            new THREE.BoxGeometry(1.2, 0.35, 0.2),
-            new THREE.MeshStandardMaterial({
-                color: 0x087cff,
-                emissive: 0x064080,
-                metalness: 0.5
-            })
-        );
+    const cardCanvas = document.createElement("canvas");
+    cardCanvas.width = 700;
+    cardCanvas.height = 350;
 
-        object.name = name;
-        object.position.set(x, y, z);
-        object.userData.target = target;
+    const ctx = cardCanvas.getContext("2d");
 
-        scene.add(object);
-        clickableObjects.push(object);
+    // Background
+    ctx.fillStyle = "#061a32";
+    ctx.fillRect(0, 0, 700, 350);
+
+    // Neon border
+    ctx.strokeStyle = "#168bff";
+    ctx.lineWidth = 8;
+    ctx.strokeRect(8, 8, 684, 334);
+
+    // Glow
+    ctx.shadowColor = "#168bff";
+    ctx.shadowBlur = 25;
+
+    // Title
+    ctx.textAlign = "center";
+    ctx.font = "bold 65px Arial";
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(title, 350, 155);
+
+    // Subtitle
+    ctx.shadowBlur = 0;
+    ctx.font = "28px Arial";
+    ctx.fillStyle = "#70baff";
+    ctx.fillText(subtitle, 350, 225);
+
+    // Bottom line
+    ctx.fillStyle = "#168bff";
+    ctx.fillRect(180, 270, 340, 5);
+
+    const texture = new THREE.CanvasTexture(cardCanvas);
+
+    const material = new THREE.MeshBasicMaterial({
+        map: texture,
+        transparent: true,
+        side: THREE.DoubleSide
+    });
+
+    const card = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.5, 1.25),
+        material
+    );
+
+    card.position.set(x, y, z);
+    card.userData.target = target;
+
+    scene.add(card);
+    clickableObjects.push(card);
+}
+
+// THREE HOLOGRAM CARDS
+
+createHologramCard(
+    "MY PROJECTS",
+    "EXPLORE MY WORK",
+    -4.2, 2.2, -5.48,
+    "#projects"
+);
+
+createHologramCard(
+    "MY SKILLS",
+    "TECHNICAL EXPERTISE",
+    0, 2.2, -2.48,
+    "#skills"
+);
+
+createHologramCard(
+    "MY JOURNEY",
+    "EDUCATION & EXPERIENCE",
+    4.2, 2.2, -5.48,
+    "#education"
+);
+    
+    // RAYCASTER - HOLOGRAM CARD CLICK
+
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+
+renderer.domElement.addEventListener("click", event => {
+
+    const rect = renderer.domElement.getBoundingClientRect();
+
+    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+    pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+
+    raycaster.setFromCamera(pointer, camera);
+
+    const hits = raycaster.intersectObjects(clickableObjects);
+
+    if (hits.length > 0) {
+
+        const target = hits[0].object.userData.target;
+        const section = document.querySelector(target);
+
+        if (section) {
+            section.scrollIntoView({
+                behavior: "smooth"
+            });
+        }
 
     }
 
-    createInteractiveObject("Projects", -4.2, 2.2, -5.5, "#projects");
-    createInteractiveObject("Skills", 0, 2.2, -2.5, "#skills");
-    createInteractiveObject("Journey", 4.2, 2.2, -5.5, "#education");
-
-    // RAYCASTER
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-
-    renderer.domElement.addEventListener("click", event => {
-
-        const rect = renderer.domElement.getBoundingClientRect();
-
-        pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-        pointer.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
-
-        raycaster.setFromCamera(pointer, camera);
-
-        const hits = raycaster.intersectObjects(clickableObjects);
-
-        if (hits.length > 0) {
-
-            const target = hits[0].object.userData.target;
-            const section = document.querySelector(target);
-
-            if (section) {
-                section.scrollIntoView({
-                    behavior: "smooth"
-                });
-            }
-
-        }
-
-    });
+});
 
     // RESET CAMERA
     const resetButton = document.getElementById("room-reset");
@@ -613,6 +670,43 @@ createNeon(0, 1.52, -1.28, 5, 0.035, 0.025);
 
     });
 
+   
+/* FUTURISTIC FLOATING PARTICLES */
+
+const particleGeometry = new THREE.BufferGeometry();
+
+const particleCount = 180;
+const particlePositions = new Float32Array(particleCount * 3);
+
+for (let i = 0; i < particleCount; i++) {
+
+    particlePositions[i * 3] = (Math.random() - 0.5) * 13;
+    particlePositions[i * 3 + 1] = Math.random() * 6;
+    particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 11;
+
+}
+
+particleGeometry.setAttribute(
+    "position",
+    new THREE.BufferAttribute(particlePositions, 3)
+);
+
+const particleMaterial = new THREE.PointsMaterial({
+    color: 0x45aaff,
+    size: 0.045,
+    transparent: true,
+    opacity: 0.8,
+    sizeAttenuation: true
+});
+
+const particleField = new THREE.Points(
+    particleGeometry,
+    particleMaterial
+);
+
+scene.add(particleField);
+
+
     // ANIMATION
     
 function animate() {
@@ -624,6 +718,7 @@ function animate() {
     });
 
     controls.update();
+    particleField.rotation.y += 0.0008;
     renderer.render(scene, camera);
 
 }
