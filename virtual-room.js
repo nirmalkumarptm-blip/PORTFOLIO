@@ -684,6 +684,139 @@ renderer.domElement.addEventListener("click", event => {
 
     }
 
+   // FIRST PERSON WALKING MODE
+
+let walkingMode = false;
+
+const walkButton = document.getElementById("walk-mode");
+const joystick = document.getElementById("mobile-joystick");
+const joystickStick = document.getElementById("joystick-stick");
+const walkInstructions = document.getElementById("walk-instructions");
+
+const walkKeys = {};
+
+const walkDirection = new THREE.Vector3();
+const walkForward = new THREE.Vector3();
+const walkRight = new THREE.Vector3();
+
+let joystickX = 0;
+let joystickY = 0;
+
+const walkSpeed = 0.09;
+
+if (walkButton) {
+
+    walkButton.addEventListener("click", () => {
+
+        walkingMode = !walkingMode;
+
+        if (walkingMode) {
+
+            controls.enabled = false;
+            walkButton.textContent = "EXIT WALK MODE";
+
+            joystick.style.display = "flex";
+            walkInstructions.style.display = "block";
+
+        } else {
+
+            controls.enabled = true;
+            walkButton.textContent = "ENTER WALK MODE";
+
+            joystick.style.display = "none";
+            walkInstructions.style.display = "none";
+
+            joystickX = 0;
+            joystickY = 0;
+
+            joystickStick.style.transform = "translate(0, 0)";
+        }
+
+    });
+
+}
+
+// PC KEYBOARD CONTROLS
+
+window.addEventListener("keydown", event => {
+
+    if (!walkingMode) return;
+
+    walkKeys[event.key.toLowerCase()] = true;
+
+});
+
+window.addEventListener("keyup", event => {
+
+    walkKeys[event.key.toLowerCase()] = false;
+
+});
+
+// MOBILE JOYSTICK
+
+if (joystick) {
+
+    let joystickPointer = null;
+
+    joystick.addEventListener("pointerdown", event => {
+
+        if (!walkingMode) return;
+
+        joystickPointer = event.pointerId;
+        joystick.setPointerCapture(event.pointerId);
+
+        updateJoystick(event);
+
+    });
+
+    joystick.addEventListener("pointermove", event => {
+
+        if (event.pointerId !== joystickPointer) return;
+
+        updateJoystick(event);
+
+    });
+
+    function updateJoystick(event) {
+
+        const rect = joystick.getBoundingClientRect();
+
+        let x = event.clientX - (rect.left + rect.width / 2);
+        let y = event.clientY - (rect.top + rect.height / 2);
+
+        const maxDistance = 35;
+        const distance = Math.sqrt(x * x + y * y);
+
+        if (distance > maxDistance) {
+
+            x = (x / distance) * maxDistance;
+            y = (y / distance) * maxDistance;
+
+        }
+
+        joystickX = x / maxDistance;
+        joystickY = y / maxDistance;
+
+        joystickStick.style.transform =
+            `translate(${x}px, ${y}px)`;
+
+    }
+
+    function resetJoystick() {
+
+        joystickPointer = null;
+        joystickX = 0;
+        joystickY = 0;
+
+        joystickStick.style.transform = "translate(0, 0)";
+
+    }
+
+    joystick.addEventListener("pointerup", resetJoystick);
+    joystick.addEventListener("pointercancel", resetJoystick);
+
+}
+
     // RESIZE
     window.addEventListener("resize", () => {
 
@@ -741,38 +874,73 @@ function animate() {
 
     requestAnimationFrame(animate);
 
+    // RGB FAN ANIMATION
     rgbFans.forEach(fan => {
         fan.rotation.z += 0.06;
-       // HOLOGRAM FLOATING ANIMATION
-clickableObjects.forEach(card => {
-
-    card.position.y =
-        card.userData.baseY +
-        Math.sin(Date.now() * 0.0015 + card.userData.phase) * 0.08;
-
-});
     });
 
-   // NIRMAL AI HOLOGRAM ANIMATION
+    // HOLOGRAM FLOATING ANIMATION
+    clickableObjects.forEach(card => {
+        card.position.y =
+            card.userData.baseY +
+            Math.sin(Date.now() * 0.0015 + card.userData.phase) * 0.08;
+    });
 
-aiOrb.rotation.y += 0.015;
-   
-   // AI ORB GLOW PULSE
+    // NIRMAL AI HOLOGRAM ANIMATION
+    aiOrb.rotation.y += 0.015;
 
-aiOrb.material.emissiveIntensity =
-    2 + Math.sin(Date.now() * 0.003) * 1;
+    // AI ORB GLOW PULSE
+    aiOrb.material.emissiveIntensity =
+        2 + Math.sin(Date.now() * 0.003) * 1;
 
-aiRing1.rotation.z += 0.012;
-aiRing2.rotation.x += 0.008;
+    aiRing1.rotation.z += 0.012;
+    aiRing2.rotation.x += 0.008;
 
-aiHologram.position.y =
-    2.8 + Math.sin(Date.now() * 0.0015) * 0.12;
+    aiHologram.position.y =
+        2.8 + Math.sin(Date.now() * 0.0015) * 0.12;
+
+    // FIRST PERSON WALKING MOVEMENT
+    if (walkingMode) {
+
+        let forward = 0;
+        let sideways = 0;
+
+        if (walkKeys["w"] || walkKeys["arrowup"]) forward += 1;
+        if (walkKeys["s"] || walkKeys["arrowdown"]) forward -= 1;
+        if (walkKeys["d"] || walkKeys["arrowright"]) sideways += 1;
+        if (walkKeys["a"] || walkKeys["arrowleft"]) sideways -= 1;
+
+        forward += -joystickY;
+        sideways += joystickX;
+
+        walkForward.set(0, 0, -1);
+        camera.getWorldDirection(walkForward);
+        walkForward.y = 0;
+        walkForward.normalize();
+
+        walkRight.crossVectors(walkForward, camera.up).normalize();
+
+        walkDirection.set(0, 0, 0);
+        walkDirection.addScaledVector(walkForward, forward);
+        walkDirection.addScaledVector(walkRight, sideways);
+
+        if (walkDirection.length() > 1) {
+            walkDirection.normalize();
+        }
+
+        camera.position.addScaledVector(walkDirection, walkSpeed);
+
+        camera.position.x = THREE.MathUtils.clamp(camera.position.x, -6, 6);
+        camera.position.z = THREE.MathUtils.clamp(camera.position.z, -5, 5);
+    }
 
     controls.update();
     particleField.rotation.y += 0.0008;
     renderer.render(scene, camera);
 
 }
+
+animate();
 
 
     animate();
