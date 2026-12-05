@@ -378,61 +378,7 @@ const rgbFans = [];
 });
 
 
-    // LEFT PROJECT DISPLAY
-    const project = createBox(
-        "Projects Display",
-        -4.2, 3.4, -5.72,
-        3.1, 1.8, 0.15,
-        blueMetal
-    );
-
-    // RIGHT CERTIFICATE DISPLAY
-    createBox(
-        "Certificate Display",
-        4.2, 3.4, -5.72,
-        3.1, 1.8, 0.15,
-        blueMetal
-    );
-
-    // FLOATING DISPLAY TEXT
-    function createTextPanel(title, x, y, z) {
-
-        const c = document.createElement("canvas");
-        c.width = 512;
-        c.height = 256;
-
-        const g = c.getContext("2d");
-
-        g.fillStyle = "#06172c";
-        g.fillRect(0, 0, 512, 256);
-
-        g.textAlign = "center";
-        g.font = "bold 48px Arial";
-        g.fillStyle = "#ffffff";
-        g.fillText(title, 256, 110);
-
-        g.font = "25px Arial";
-        g.fillStyle = "#55b5ff";
-        g.fillText("EXPLORE NIRMAL'S WORLD", 256, 170);
-
-        const texture = new THREE.CanvasTexture(c);
-
-        const panel = new THREE.Mesh(
-            new THREE.PlaneGeometry(2.85, 1.4),
-            new THREE.MeshBasicMaterial({
-                map: texture
-            })
-        );
-
-        panel.position.set(x, y, z);
-        scene.add(panel);
-
-        return panel;
-    }
-
-    createTextPanel("MY PROJECTS", -4.2, 3.4, -5.62);
-    createTextPanel("MY JOURNEY", 4.2, 3.4, -5.62);
-
+   
    
 /* GAMING CHAIR */
 
@@ -581,6 +527,8 @@ function createHologramCard(title, subtitle, x, y, z, target) {
     );
 
     card.position.set(x, y, z);
+    card.userData.baseY = y;
+    card.userData.phase = Math.random() * Math.PI * 2;
     card.userData.target = target;
 
     scene.add(card);
@@ -715,6 +663,14 @@ function animate() {
 
     rgbFans.forEach(fan => {
         fan.rotation.z += 0.06;
+       // HOLOGRAM FLOATING ANIMATION
+clickableObjects.forEach(card => {
+
+    card.position.y =
+        card.userData.baseY +
+        Math.sin(Date.now() * 0.0015 + card.userData.phase) * 0.08;
+
+});
     });
 
     controls.update();
