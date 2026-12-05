@@ -233,16 +233,73 @@ if (container) {
         darkMetal
     );
 
-    const screenMaterial = new THREE.MeshBasicMaterial({
-        color: 0x06234a
-    });
+    
+// REALISTIC DEVELOPER MONITOR SCREEN
 
-    createBox(
-        "Monitor Screen",
-        0, 3.05, -2.70,
-        2.48, 1.43, 0.025,
-        screenMaterial
+const screenCanvas = document.createElement("canvas");
+screenCanvas.width = 1024;
+screenCanvas.height = 600;
+
+const screenCtx = screenCanvas.getContext("2d");
+
+// Screen background
+screenCtx.fillStyle = "#061326";
+screenCtx.fillRect(0, 0, 1024, 600);
+
+// Top bar
+screenCtx.fillStyle = "#102947";
+screenCtx.fillRect(0, 0, 1024, 65);
+
+screenCtx.fillStyle = "#168bff";
+screenCtx.font = "bold 27px Arial";
+screenCtx.fillText("NIRMAL.DEV", 35, 42);
+
+// Code display
+screenCtx.font = "25px monospace";
+
+const codeLines = [
+    ["const developer =", "#70c8ff"],
+    ["  'NIRMAL';", "#ffffff"],
+    ["", "#ffffff"],
+    ["function buildFuture() {", "#55b5ff"],
+    ["  createProjects();", "#9be3ff"],
+    ["  learnNewSkills();", "#9be3ff"],
+    ["  keepBuilding();", "#9be3ff"],
+    ["}", "#55b5ff"],
+    ["", "#ffffff"],
+    ["// CREATIVE MINDS.", "#64aaff"],
+    ["// DIGITAL FUTURE.", "#64aaff"]
+];
+
+codeLines.forEach((line, index) => {
+    screenCtx.fillStyle = line[1];
+    screenCtx.fillText(
+        line[0],
+        55,
+        130 + index * 39
     );
+});
+
+// Glowing cursor
+screenCtx.fillStyle = "#168bff";
+screenCtx.fillRect(310, 490, 12, 30);
+
+const screenTexture = new THREE.CanvasTexture(screenCanvas);
+
+screenTexture.colorSpace = THREE.SRGBColorSpace;
+
+const screenMaterial = new THREE.MeshBasicMaterial({
+    map: screenTexture
+});
+
+const monitorScreen = new THREE.Mesh(
+    new THREE.PlaneGeometry(2.48, 1.43),
+    screenMaterial
+);
+
+monitorScreen.position.set(0, 3.05, -2.68);
+scene.add(monitorScreen);
+
 
     createNeon(0, 3.78, -2.67, 2.3, 0.025, 0.02);
 
@@ -284,18 +341,42 @@ if (container) {
         blueMetal
     );
 
-    // RGB FANS
-    [0.8, 1.5, 2.2].forEach(y => {
+    
+// ANIMATED RGB FANS
 
-        const fan = new THREE.Mesh(
-            new THREE.TorusGeometry(0.22, 0.035, 8, 32),
-            neonMat
+const rgbFans = [];
+
+[0.8, 1.5, 2.2].forEach(y => {
+
+    const fanGroup = new THREE.Group();
+
+    const fan = new THREE.Mesh(
+        new THREE.TorusGeometry(0.22, 0.035, 8, 32),
+        neonMat
+    );
+
+    fanGroup.add(fan);
+
+    for (let i = 0; i < 4; i++) {
+
+        const blade = new THREE.Mesh(
+            new THREE.BoxGeometry(0.055, 0.3, 0.025),
+            blueMetal
         );
 
-        fan.position.set(3.4, y, -1.73);
-        scene.add(fan);
+        blade.position.y = 0.12;
+        blade.rotation.z = (Math.PI / 2) * i;
 
-    });
+        fanGroup.add(blade);
+    }
+
+    fanGroup.position.set(3.4, y, -1.73);
+
+    scene.add(fanGroup);
+    rgbFans.push(fanGroup);
+
+});
+
 
     // LEFT PROJECT DISPLAY
     const project = createBox(
@@ -351,6 +432,100 @@ if (container) {
 
     createTextPanel("MY PROJECTS", -4.2, 3.4, -5.62);
     createTextPanel("MY JOURNEY", 4.2, 3.4, -5.62);
+
+   
+/* GAMING CHAIR */
+
+const chairMaterial = new THREE.MeshStandardMaterial({
+    color: 0x101827,
+    roughness: 0.45,
+    metalness: 0.5
+});
+
+// Chair seat
+createBox(
+    "Gaming Chair Seat",
+    0, 1.05, 0.1,
+    1.35, 0.25, 1.1,
+    chairMaterial
+);
+
+// Chair backrest
+createBox(
+    "Gaming Chair Back",
+    0, 2.0, 0.65,
+    1.3, 1.8, 0.25,
+    chairMaterial
+);
+
+// Blue chair accents
+createNeon(0, 2.0, 0.51, 0.08, 1.45, 0.025);
+createNeon(-0.55, 2.0, 0.51, 0.04, 1.45, 0.025);
+createNeon(0.55, 2.0, 0.51, 0.04, 1.45, 0.025);
+
+// Chair support
+createBox(
+    "Chair Support",
+    0, 0.65, 0.1,
+    0.18, 0.7, 0.18,
+    darkMetal
+);
+
+// Chair base
+createBox(
+    "Chair Base",
+    0, 0.28, 0.1,
+    1.2, 0.12, 1.0,
+    darkMetal
+);
+
+// SPEAKERS
+[-1.85, 1.85].forEach(x => {
+
+    createBox(
+        "Desk Speaker",
+        x, 2.15, -2.5,
+        0.35, 0.65, 0.4,
+        darkMetal
+    );
+
+    const speakerRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.11, 0.025, 8, 24),
+        neonMat
+    );
+
+    speakerRing.position.set(x, 2.15, -2.285);
+    scene.add(speakerRing);
+
+});
+
+// MOUSE
+createBox(
+    "Gaming Mouse",
+    1.15, 1.8, -1.65,
+    0.28, 0.08, 0.42,
+    blueMetal
+);
+
+// HEADPHONE STAND
+createBox(
+    "Headphone Stand",
+    -1.7, 2.05, -1.9,
+    0.08, 0.55, 0.08,
+    darkMetal
+);
+
+const headphoneArc = new THREE.Mesh(
+    new THREE.TorusGeometry(0.2, 0.035, 8, 32, Math.PI),
+    neonMat
+);
+
+headphoneArc.position.set(-1.7, 2.35, -1.9);
+scene.add(headphoneArc);
+
+// DESK LED STRIP
+createNeon(0, 1.52, -1.28, 5, 0.035, 0.025);
+
 
     // CLICKABLE OBJECTS
     const clickableObjects = [];
@@ -439,14 +614,20 @@ if (container) {
     });
 
     // ANIMATION
-    function animate() {
+    
+function animate() {
 
-        requestAnimationFrame(animate);
+    requestAnimationFrame(animate);
 
-        controls.update();
-        renderer.render(scene, camera);
+    rgbFans.forEach(fan => {
+        fan.rotation.z += 0.06;
+    });
 
-    }
+    controls.update();
+    renderer.render(scene, camera);
+
+}
+
 
     animate();
 
