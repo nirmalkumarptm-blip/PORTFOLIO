@@ -2401,3 +2401,256 @@ body.dark-mode .movies-list div {
 body:not(.dark-mode) .ai-message strong {
     color: #172033;
 }
+
+
+/* ==============================
+   VIRTUAL NIRMAL ROOM
+============================== */
+
+.virtual-room-section {
+    padding: 90px 5%;
+    background: #050b18;
+    color: #fff;
+    overflow: hidden;
+}
+
+.virtual-room-section .section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.virtual-room-section .section-heading h2 {
+    font-size: clamp(28px, 5vw, 42px);
+    color: #fff;
+    text-shadow: 0 0 18px #168bff;
+}
+
+.virtual-room-section .section-heading p {
+    color: #9bb9dc;
+}
+
+.virtual-room {
+    position: relative;
+    max-width: 1050px;
+    height: 580px;
+    margin: auto;
+    perspective: 1200px;
+    background: #081426;
+    border: 1px solid rgba(22,139,255,.4);
+    border-radius: 18px;
+    box-shadow: 0 0 40px rgba(0,120,255,.18);
+    overflow: hidden;
+}
+
+.room-wall {
+    position: absolute;
+    inset: 0 0 120px;
+    background:
+        radial-gradient(circle at 50% 35%, rgba(0,115,255,.16), transparent 55%),
+        linear-gradient(135deg, #142b49, #07101e 70%);
+    border-bottom: 3px solid #168bff;
+}
+
+.room-title {
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.room-title h2 {
+    font-size: 38px;
+    letter-spacing: 10px;
+    color: #fff;
+    text-shadow: 0 0 20px #168bff;
+}
+
+.room-title span {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #64b8ff;
+}
+
+.room-object {
+    position: absolute;
+    padding: 17px;
+    text-align: center;
+    background: rgba(5,18,38,.88);
+    border: 1px solid rgba(48,151,255,.65);
+    border-radius: 12px;
+    box-shadow: 0 0 22px rgba(0,120,255,.15);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.room-object:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 30px rgba(0,140,255,.5);
+}
+
+.room-object h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: #78c5ff;
+    margin-bottom: 13px;
+}
+
+.room-object button {
+    padding: 9px 13px;
+    border: 1px solid #168bff;
+    border-radius: 6px;
+    color: #fff;
+    background: #0752a0;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.room-object button:hover {
+    background: #168bff;
+}
+
+.project-display {
+    top: 145px;
+    left: 5%;
+    width: 25%;
+}
+
+.certificate-display {
+    top: 145px;
+    right: 5%;
+    width: 25%;
+}
+
+.computer-desk {
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30%;
+    min-width: 190px;
+}
+
+.computer-desk:hover {
+    transform: translate(-50%, -8px);
+}
+
+.monitor {
+    min-height: 95px;
+    margin-bottom: 12px;
+    padding: 20px 8px;
+    background: #020812;
+    border: 3px solid #347dbb;
+    border-radius: 8px;
+    box-shadow: inset 0 0 20px rgba(0,120,255,.3);
+}
+
+.monitor span {
+    display: block;
+    color: #168bff;
+    font-weight: 900;
+    font-size: 19px;
+}
+
+.monitor small {
+    display: block;
+    margin-top: 8px;
+    color: #a6c9ed;
+    font-size: 9px;
+}
+
+.gaming-zone {
+    bottom: 22px;
+    left: 5%;
+    width: 25%;
+}
+
+.music-corner {
+    bottom: 22px;
+    right: 5%;
+    width: 25%;
+}
+
+.room-floor {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 120px;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            transparent 0 98px,
+            rgba(22,139,255,.12) 99px 100px
+        ),
+        linear-gradient(180deg, #0b1b30, #030811);
+    transform-origin: top;
+    box-shadow: inset 0 15px 25px rgba(0,0,0,.4);
+}
+
+@media (max-width: 600px) {
+    .virtual-room-section {
+        padding: 65px 12px;
+    }
+
+    .virtual-room {
+        height: 650px;
+    }
+
+    .room-title {
+        top: 22px;
+    }
+
+    .room-title h2 {
+        font-size: 27px;
+        letter-spacing: 6px;
+    }
+
+    .room-object {
+        padding: 10px 5px;
+    }
+
+    .room-object h3 {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .room-object button {
+        padding: 8px 5px;
+        font-size: 9px;
+    }
+
+    .project-display,
+    .certificate-display {
+        top: 120px;
+        width: 40%;
+    }
+
+    .project-display {
+        left: 4%;
+    }
+
+    .certificate-display {
+        right: 4%;
+    }
+
+    .computer-desk {
+        bottom: 165px;
+        width: 60%;
+    }
+
+    .gaming-zone,
+    .music-corner {
+        bottom: 15px;
+        width: 40%;
+    }
+
+    .gaming-zone {
+        left: 4%;
+    }
+
+    .music-corner {
+        right: 4%;
+    }
+
+    .room-floor {
+        height: 120px;
+    }
+}
