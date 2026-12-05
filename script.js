@@ -807,3 +807,33 @@ if (moviesViewBtn && moviesModal && moviesCloseBtn) {
     });
 
 }
+
+
+/* VIRTUAL NIRMAL ROOM NAVIGATION */
+
+document.querySelectorAll("[data-room]").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const roomType = this.dataset.room;
+
+        const roomTargets = {
+            projects: "#projects",
+            certificates: "#education",
+            skills: "#skills",
+            gaming: "#hobbies",
+            music: "#hobbies"
+        };
+
+        const target = document.querySelector(roomTargets[roomType]);
+
+        if (target) {
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+
+    });
+
+});
